@@ -9,7 +9,9 @@ A fuel-cut **rotational idle** for the MK7 GTI ECU, delivered as a BinToolz .btp
 ## Requirements
 
 | ECU | Simos 18.1, software **SC8S50**
+
 | Base patch | **Switchleg switchpatch 29.33 (S50) is required.** RI PATCH reads switchpatch's active map slot and is designed to sit beside it. BinToolz will **not** stop you from applying it without switchpatch, so check first. |
+
 | Tools | BinToolz (apply the patch), TunerPro (settings), Simos Tools or equivalent (full flash) |
 
 It will **not** work on any other software version. Addresses are specific to SC8S50 and would have to be ported.
