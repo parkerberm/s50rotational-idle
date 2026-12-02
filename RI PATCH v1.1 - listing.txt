@@ -1,0 +1,131 @@
+RI PATCH v1.1 - S50 (SC800S50, switchpatch 29.33) - code listing
+
+Hooks:
+  0x808A4114 (bin 0x2A4114): call 0x8089C068  ->  call RI_CUT     (0x8013e000)
+  0x801A5644 (bin 0x1A5644): ld.hu d0,[a15]#0 ->  call RI_IDLE    (0x8013e17e)
+  0x808C0B04 (bin 0x2C0B04): call 0x808C220C  ->  call RI_LAMHOLD (0x8013e190)
+Code: bin 0x13E000-0x13e1b5   Settings: bin 0x27F700-0x27F717 (XDF 0x7F700)   RAM: 0xD000F900-0xD000F90F
+
+RI_CUT:
+  8013e000: 6d3a34f0   call #0x8089c068
+  8013e004: 911000fd   movh.a a15, #0xd001
+  8013e008: 918008ea   movh.a a14, #0xa088
+  8013e00c: b9f88a4f   ld.hu d8, [a15]#-0x6f6
+  8013e010: 1b180080   addi d8, d8, #1
+  8013e014: f9f88a4f   st.h [a15]#-0x6f6, d8
+  8013e018: 39f8519e   ld.bu d8, [a15]#-0x19af
+  8013e01c: df089c80   jne d8, #0, #0x8013e154
+  8013e020: b9f88c4f   ld.hu d8, [a15]#-0x6f4
+  8013e024: 1b180080   addi d8, d8, #1
+  8013e028: f9f88c4f   st.h [a15]#-0x6f4, d8
+  8013e02c: 39f8810f   ld.bu d8, [a15]#-0x7ff
+  8013e030: ff588280   jge.u d8, #5, #0x8013e134
+  8013e034: 01e800d6   addsc.a a13, a14, d8, #0
+  8013e038: 39da40cf   ld.bu d10, [a13]#-0x900
+  8013e03c: df0a7c00   jeq d10, #0, #0x8013e134
+  8013e040: 39eb45cf   ld.bu d11, [a14]#-0x8fb
+  8013e044: df0b7800   jeq d11, #0, #0x8013e134
+  8013e048: b9fa2802   ld.hu d10, [a15]#0x2028
+  8013e04c: b9ec4ccf   ld.hu d12, [a14]#-0x8f4
+  8013e050: 3fac7280   jlt.u d12, d10, #0x8013e134
+  8013e054: b9fa7665   ld.hu d10, [a15]#0x55b6
+  8013e058: b9ec4acf   ld.hu d12, [a14]#-0x8f6
+  8013e05c: 3fac6c80   jlt.u d12, d10, #0x8013e134
+  8013e060: b9fa4002   ld.hu d10, [a15]#0x2400
+  8013e064: b9ec4ecf   ld.hu d12, [a14]#-0x8f2
+  8013e068: 3b8025d0   mov d13, #0x258
+  8013e06c: 0bdcb0c1   max.u d12, d12, d13
+  8013e070: 3fca6280   jlt.u d10, d12, #0x8013e134
+  8013e074: b9ec50cf   ld.hu d12, [a14]#-0x8f0
+  8013e078: 3fac5e80   jlt.u d12, d10, #0x8013e134
+  8013e07c: 39fa75bc   ld.bu d10, [a15]#-0x390b
+  8013e080: 39ec52cf   ld.bu d12, [a14]#-0x8ee
+  8013e084: 3fca5880   jlt.u d10, d12, #0x8013e134
+  8013e088: 3b100090   mov d9, #1
+  8013e08c: e9f9804f   st.b [a15]#-0x700, d9
+  8013e090: b9ea48cf   ld.hu d10, [a14]#-0x8f8
+  8013e094: 3b204ec0   mov d12, #0x4e2
+  8013e098: 0bca90a1   min.u d10, d10, d12
+  8013e09c: f9fa884f   st.h [a15]#-0x6f8, d10
+  8013e0a0: b9fa844f   ld.hu d10, [a15]#-0x6fc
+  8013e0a4: b9ec54cf   ld.hu d12, [a14]#-0x8ec
+  8013e0a8: 7fca0880   jge.u d10, d12, #0x8013e0b8
+  8013e0ac: 1b1a00a0   addi d10, d10, #1
+  8013e0b0: f9fa844f   st.h [a15]#-0x6fc, d10
+  8013e0b4: 1d004800   j #0x8013e144
+ACTIVE:
+  8013e0b8: 3b1000c0   mov d12, #1
+  8013e0bc: e9fc814f   st.b [a15]#-0x6ff, d12
+  8013e0c0: 3b2000c0   mov d12, #2
+  8013e0c4: 0bcbb0b1   max.u d11, d11, d12
+  8013e0c8: 39fa834f   ld.bu d10, [a15]#-0x6fd
+  8013e0cc: 1b1a00a0   addi d10, d10, #1
+  8013e0d0: 7fba0a80   jge.u d10, d11, #0x8013e0e4
+  8013e0d4: e9fa834f   st.b [a15]#-0x6fd, d10
+  8013e0d8: 3b0000a0   mov d10, #0
+  8013e0dc: e9fa824f   st.b [a15]#-0x6fe, d10
+  8013e0e0: 1d003a00   j #0x8013e154
+DOCUT:
+  8013e0e4: 3b0000a0   mov d10, #0
+  8013e0e8: e9fa834f   st.b [a15]#-0x6fd, d10
+  8013e0ec: 39fd864f   ld.bu d13, [a15]#-0x6fa
+  8013e0f0: 1b1d00a0   addi d10, d13, #1
+  8013e0f4: e9fa864f   st.b [a15]#-0x6fa, d10
+  8013e0f8: 39ec46cf   ld.bu d12, [a14]#-0x8fa
+  8013e0fc: df2c0a00   jeq d12, #2, #0x8013e110
+  8013e100: 8f3d00d1   and d13, d13, #3
+  8013e104: 3b1000e0   mov d14, #1
+  8013e108: 0fde00e0   sh d14, d14, d13
+  8013e10c: 1d000a00   j #0x8013e120
+TWO:
+  8013e110: 8f1d00d1   and d13, d13, #1
+  8013e114: 3b9000e0   mov d14, #9
+  8013e118: df0d0400   jeq d13, #0, #0x8013e120
+  8013e11c: 3b6000e0   mov d14, #6
+SETMASK:
+  8013e120: e9fe824f   st.b [a15]#-0x6fe, d14
+  8013e124: b9fa8e4f   ld.hu d10, [a15]#-0x6f2
+  8013e128: 1b1a00a0   addi d10, d10, #1
+  8013e12c: f9fa8e4f   st.h [a15]#-0x6f2, d10
+  8013e130: 1d001200   j #0x8013e154
+NOTARMED:
+  8013e134: 3b0000a0   mov d10, #0
+  8013e138: e9fa804f   st.b [a15]#-0x700, d10
+  8013e13c: f9fa884f   st.h [a15]#-0x6f8, d10
+  8013e140: f9fa844f   st.h [a15]#-0x6fc, d10
+INACTIVE:
+  8013e144: 3b0000a0   mov d10, #0
+  8013e148: e9fa814f   st.b [a15]#-0x6ff, d10
+  8013e14c: e9fa824f   st.b [a15]#-0x6fe, d10
+  8013e150: e9fa834f   st.b [a15]#-0x6fd, d10
+APPLY:
+  8013e154: 39f8814f   ld.bu d8, [a15]#-0x6ff
+  8013e158: df081200   jeq d8, #0, #0x8013e17c
+  8013e15c: 39f9824f   ld.bu d9, [a15]#-0x6fe
+  8013e160: df090e00   jeq d9, #0, #0x8013e17c
+  8013e164: 39f87b8e   ld.bu d8, [a15]#-0x19c5
+  8013e168: df080a80   jne d8, #0, #0x8013e17c
+  8013e16c: e9f97b8e   st.b [a15]#-0x19c5, d9
+  8013e170: e9f9638e   st.b [a15]#-0x19dd, d9
+  8013e174: e9f9648e   st.b [a15]#-0x19dc, d9
+  8013e178: e9f95eae   st.b [a15]#-0x1962, d9
+DONE:
+  8013e17c: 0090       ret 
+RI_IDLE:
+  8013e17e: b9f00000   ld.hu d0, [a15]#0
+  8013e182: 911000ed   movh.a a14, #0xd001
+  8013e186: b9ef884f   ld.hu d15, [a14]#-0x6f8
+  8013e18a: 0bf0b001   max.u d0, d0, d15
+  8013e18e: 0090       ret 
+RI_LAMHOLD:
+  8013e190: 6d3c3e20   call #0x808c220c
+  8013e194: 911000fd   movh.a a15, #0xd001
+  8013e198: 39ff814f   ld.bu d15, [a15]#-0x6ff
+  8013e19c: df0f0c00   jeq d15, #0, #0x8013e1b4
+  8013e1a0: 910000ed   movh.a a14, #0xd000
+  8013e1a4: 39efed90   ld.bu d15, [a14]#0xe6d
+  8013e1a8: df0f0600   jeq d15, #0, #0x8013e1b4
+  8013e1ac: 3b1000f0   mov d15, #1
+  8013e1b0: e9ef6811   st.b [a14]#0x1468, d15
+LH_DONE:
+  8013e1b4: 0090       ret 
