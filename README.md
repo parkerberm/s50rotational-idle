@@ -19,7 +19,9 @@ It will **not** work on any other software version. Addresses are specific to SC
 ## Files
 
 | `RI PATCH v1.1 - S50.btp` | The patch (BinToolz format, 5 blocks) |
+
 | `SC8S50_switchpatch29.33_v1.005_RI_v1.1.xdf` | Switchpatch 29.33 XDF plus the rotational idle settings |
+
 | `RI PATCH v1.1 - listing.txt` | Full disassembly of the added code and the hook sites |
 
 ## Remove
