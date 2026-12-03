@@ -1,4 +1,4 @@
-!!!!**AI-assisted patch, use at your own risk.** Credits to switchleg as this works alongside switchpatch, and they don't need to use AI to write things that are ACTUALLY useful for furthering the tuning on this platform. The code was written with AI assistance (Claude), and most of this readme was too. The patch was checked instruction by instruction, simulated, and reviewed independently before release (by multiple agents, not that calms my mind or should calm yours any...) If you're stupid like me and trust an AI to write code to your car, be my guest ;)**!!!!
+!!!!**AI-assisted patch, use at your own risk.** I must give some credit/mention to switchleg as this works alongside switchpatch, and they don't need to use AI to write things that are ACTUALLY useful for furthering the tuning on this platform. The code was written with AI assistance (Claude), and most of this readme was too. The patch was checked instruction by instruction, simulated, and reviewed independently before release (by multiple agents, not that calms my mind or should calm yours any...) If you're stupid like me and trust an AI to write code to your car, be my guest ;)**!!!!
 
 
 
